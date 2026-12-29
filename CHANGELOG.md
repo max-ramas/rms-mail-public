@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.1.14] — 2026-12-29
+
+### Fixed
+- **Reliable Sent Copy & Notifications**: After SMTP accepts a message, IMAP `APPEND` to `Sent` runs in a detached 60s context with 10s dial timeout, indexes the appended message immediately via `UIDPLUS` (`EnqueueUIDs` + `WakeUpAccountNow`), and returns `sent_copy_failed` instead of retrying SMTP if saving the copy fails (with localized `toast_sent_copy_failed` across all 46 locales).
+- **Reply Threading & Live Updates**: Preserve full `References` chains (`thread_id`, `in_reply_to`, `msg_id`) on deep replies (`replyReferences`), include `thread_id` in JSON-marshaled `new-email` SSE events, wire `SendScheduler.Notify` to `syncMgr.BroadcastEvent` (reporting `send_failed` after retries exhaust), persist scheduled sends fail-closed, and refresh only the affected conversation thread on SSE delivery/reconnect.
+
 ## [3.1.13] — 2026-11-17
 
 ### Added

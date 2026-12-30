@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.1.15] — 2026-12-31
+
+### Fixed
+- **Startup wait for PostgreSQL (Mono Pro, Unified)**: the backend now keeps waiting until the database answers, and every connection attempt has its own 5-second deadline. Previously all attempts shared one 30-second deadline, so if PostgreSQL needed longer to start (for example, crash recovery after a server reboot), the backend never noticed that the database was up and stayed unavailable until it was restarted by hand.
+
 ## [3.1.14] — 2026-12-29
 
 ### Fixed
